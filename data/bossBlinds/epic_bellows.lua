@@ -25,22 +25,26 @@ SMODS.Blind	{
 	end,
 	press_play = function(self)
 G.E_MANAGER:add_event(Event({trigger = 'before', delay = 0.2, func = function()
+        local ante = 0
         for i = 1, #G.hand.cards do
             delay(0.3)
+            ante = ante + 1
             G.E_MANAGER:add_event(Event({delay = 0.2, func = function() 
-                ease_ante(1)
+                
                 G.hand.cards[i]:juice_up()
                 G.GAME.blind:wiggle()
-                G.E_MANAGER:add_event(Event({trigger = 'after',func = function()
-                    G.GAME.blind.chips = ((get_blind_amount(G.GAME.round_resets.ante) * G.GAME.starting_params.ante_scaling)*0.1)
-                    G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
-                    G.HUD_blind:recalculate(true)
-                    G.hand_text_area.blind_chips:juice_up()
-                    play_sound('chips2')
                 
-                return true end }))
                 return true end })) 
         end
+        ease_ante(ante)
+        G.E_MANAGER:add_event(Event({trigger = 'after',func = function()
+            G.GAME.blind.chips = ((get_blind_amount(G.GAME.round_resets.ante) * G.GAME.starting_params.ante_scaling)*0.1)
+            G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
+            G.HUD_blind:recalculate(true)
+            G.hand_text_area.blind_chips:juice_up()
+            play_sound('chips2')
+        
+        return true end }))
         return true end })) 
 	end,
 	disable = function(self)

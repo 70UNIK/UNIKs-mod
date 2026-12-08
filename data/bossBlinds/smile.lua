@@ -13,7 +13,7 @@ SMODS.Blind{
         G.GAME.unik_positive_draw = true
     end,
     death_card = {
-        card = 'j_unik_happiness', 
+        card = 'detr_unik_happiness_is_mandatory', 
         mod_card = function(self, card) --used to apply editions and/or stickers
         end,
         quotes = {'special_lose_unik_positive'},
