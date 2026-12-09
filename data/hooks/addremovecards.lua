@@ -71,6 +71,7 @@ function Card:add_to_deck(from_debuff)
     end
         self.will_be_destroyed_1 = nil
        self.will_be_gored = nil
+       self.is_selected_by_mercy = nil
 end
 
 
@@ -105,6 +106,7 @@ function CardArea:emplace(card, location, stay_flipped)
     end
     if card then card.will_be_destroyed_1 = nil end
                 if card then card.will_be_gored = nil end
+                if card then card.is_selected_by_mercy = nil end
     if  G.consumeables and G.jokers then
         SMODS.calculate_context({ unik_emplace = true, added = card, cardarea = self,location = location, isFlipped = stay_flipped})
     end
@@ -147,7 +149,7 @@ function CardArea:emplace(card, location, stay_flipped)
                  G.E_MANAGER:add_event(Event({
                     trigger = 'after',
                     func = function()
-                        local n_card = create_card(nil,G.consumeables, nil, nil, nil, nil, UNIK.hasBlindside() and 'c_soul', 'sup')
+                        local n_card = create_card(nil,G.consumeables, nil, nil, nil, nil, not UNIK.hasBlindside() and 'c_soul' or 'c_bld_blindsoul', 'sup')
                         n_card.no_omega = true
                         n_card.ability.unik_decaying = true
                         n_card:add_to_deck()
@@ -175,7 +177,7 @@ function CardArea:emplace(card, location, stay_flipped)
                  G.E_MANAGER:add_event(Event({
                     trigger = 'after',
                     func = function()
-                        local n_card = create_card(nil,G.consumeables, nil, nil, nil, nil, 'c_soul', 'sup')
+                        local n_card = create_card(nil,G.consumeables, nil, nil, nil, nil,  not UNIK.hasBlindside() and 'c_soul' or 'c_bld_blindsoul', 'sup')
                         n_card.no_omega = true
                         n_card.ability.unik_decaying = true
                         n_card:add_to_deck()

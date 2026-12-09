@@ -1,0 +1,145 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 214748364
+
+
+# Joker Perma stuff, copied from AIJ
+# Card:generate_UIBox_ability_tavle()
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = "if vars_only then return loc_vars, main_start, main_end end"
+position = "before"
+match_indent = true
+payload = '''
+-- Joker Perma stuff
+if self.ability.set == 'Joker' then
+    loc_vars = loc_vars or {}
+    if not All_in_Jest then
+        if self.ability.perma_bonus then
+            loc_vars.bonus_chips = self.ability.perma_bonus ~= 0 and self.ability.perma_bonus or nil
+        end
+        if self.ability.perma_mult then
+            loc_vars.bonus_mult = self.ability.perma_mult ~= 0 and self.ability.perma_mult or nil
+        end
+        if self.ability.perma_x_mult then
+            loc_vars.bonus_x_mult = self.ability.perma_x_mult ~= 0 and (self.ability.perma_x_mult + 1) or nil
+        end
+        if self.ability.perma_p_dollars then
+            loc_vars.bonus_p_dollars = self.ability.perma_p_dollars ~= 0 and self.ability.perma_p_dollars or nil
+        end
+        if self.ability.perma_x_chips then
+            loc_vars.bonus_x_chips = self.ability.perma_x_chips ~= 0 and (self.ability.perma_x_chips + 1) or nil
+        end
+    end
+    if self.ability.perma_e_mult then
+        loc_vars.bonus_e_mult = self.ability.perma_e_mult ~= 0 and (self.ability.perma_e_mult + 1) or nil
+    end
+    if self.ability.perma_e_chips then
+        loc_vars.bonus_e_chips = self.ability.perma_e_chips ~= 0 and (self.ability.perma_e_chips + 1) or nil
+    end
+    if self.ability.perma_h_dollars then
+        loc_vars.bonus_joker_h_dollars = self.ability.perma_h_dollars ~= 0 and self.ability.perma_h_dollars or nil
+    end
+end
+'''
+# Perma Joker stuff Locaization
+# generate_card_ui()
+[[patches]]
+[patches.regex]
+target = "functions/common_events.lua"
+pattern = """elseif _c\\.generate_ui and type\\(_c\\.generate_ui\\) == 'function' then(.|\n)*?(?<indent>[\t ]*)if specific_vars and specific_vars.sticker then info_queue\\[#info_queue\\+1\\] = \\{key = string\\.lower\\(specific_vars.sticker\\)\\.\\.'_sticker', set = 'Other'\\} end"""
+position = "after"
+line_prepend = "$indent"
+payload = '''
+if not All_in_Jest then
+    if _c.generate_ui and type(_c.generate_ui) == 'function' and _c.set ~= 'Enhanced' then
+        if specific_vars and specific_vars.bonus_chips then
+            localize{type = 'other', key = 'card_extra_chips', nodes = desc_nodes, vars = {SMODS.signed(specific_vars.bonus_chips)}}
+        end
+        SMODS.localize_perma_bonuses(specific_vars, desc_nodes)
+    end
+end
+'''
+# After Vanilla Jokers
+# generate_card_ui()
+[[patches]]
+[patches.pattern]
+target = "functions/common_events.lua"
+pattern = "localize{type = 'descriptions', key = _c.key, set = _c.set, nodes = desc_nodes, vars = specific_vars or {}}"
+position = "after"
+match_indent = true
+payload = '''
+if not All_in_Jest then
+    if specific_vars and specific_vars.bonus_chips then
+        localize{type = 'other', key = 'card_extra_chips', nodes = desc_nodes, vars = {SMODS.signed(specific_vars.bonus_chips)}}
+    end
+    SMODS.localize_perma_bonuses(specific_vars, desc_nodes)
+end
+'''
+# Perma Joker Trigger stuff
+# SMODS.trigger_effects()
+[[patches]]
+[patches.pattern]
+target = '=[SMODS _ "src/utils.lua"]'
+pattern = "for _, key in ipairs({'jokers', 'retriggers'}) do"
+position = "before"
+payload = '''
+if not All_in_Jest then
+    for _, key in ipairs({'perma_joker_triggers'}) do
+        SMODS.calculate_effect_table_key(effect_table, key, card, ret)
+    end
+end
+'''
+match_indent = true 
+
+# Issue: Everything here will not work if there are no cards on screen to calculate with
+
+[[patches]]
+[patches.pattern]
+target = "functions/common_events.lua"
+pattern = "-- TARGET: evaluate your own general effects"
+position = "before"
+match_indent = true
+payload = '''
+-- Perma stuff for Jokers
+if context.joker_main then
+    ret.perma_joker_triggers = {}
+    if not All_in_Jest then
+        local chips = (card.ability.perma_bonus or 0)
+        if chips ~= 0 then
+            ret.perma_joker_triggers.chips = chips
+        end
+        
+        local mult = (card.ability.perma_mult or 0)
+        if mult ~= 0 then
+            ret.perma_joker_triggers.mult = mult
+        end
+        
+        local x_mult = (card.ability.perma_x_mult or 0)
+        if x_mult > 0 then
+            ret.perma_joker_triggers.x_mult = x_mult + 1
+        end
+        
+        local p_dollars = (card.ability.perma_p_dollars or 0)
+        if p_dollars ~= 0 then
+            ret.perma_joker_triggers.p_dollars = p_dollars
+        end
+        
+        local x_chips = (card.ability.perma_x_chips or 0)
+        if x_chips > 0 then
+            ret.perma_joker_triggers.x_chips = x_chips + 1
+        end
+    end
+    local e_mult = (card.ability.perma_e_mult or 0)
+    if e_mult > 0 then
+        ret.perma_joker_triggers.e_mult = e_mult + 1
+    end
+    
+    local e_chips = (card.ability.perma_e_chips or 0)
+    if e_chips > 0 then
+        ret.perma_joker_triggers.e_chips = e_chips + 1
+    end
+end
+'''

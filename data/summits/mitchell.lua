@@ -5,10 +5,7 @@ SMODS.Consumable{
 	pos = UNIK.isIndigenousSummitNaming() and {x = 3, y = 1} or  {x = 1, y = 3},
 	key = 'unik_mitchell',
     can_use = function(self, card)
-        if G.hand and (#G.hand.highlighted <= card.ability.extra.max_highlighted) and G.hand.highlighted[1] then
-            return true
-        end
-        return false
+        return UNIK.can_use_summit({card = card})
 	end,
     config = { extra = { chips = 22 ,max_highlighted = 2} },
     loc_vars = function(self, info_queue, card)
@@ -31,7 +28,7 @@ SMODS.Consumable{
             message_key = 'a_chips',
             message_colour = G.C.CHIPS,
             from_card = card,
-            cards = G.hand.highlighted,
+            cards = UNIK.get_highlighted_jokers_and_cards(),
             value = card.ability.extra.chips,
         })
         card:juice_up(0.3, 0.5)  

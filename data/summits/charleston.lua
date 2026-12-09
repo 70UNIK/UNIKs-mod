@@ -6,10 +6,7 @@ SMODS.Consumable{
 	key = 'unik_charleston',
     attributes = {'perma_bonus','economy','modify_card'},
     can_use = function(self, card)
-        if G.hand and (#G.hand.highlighted <= card.ability.extra.max_highlighted) and G.hand.highlighted[1] then
-            return true
-        end
-        return false
+        return UNIK.can_use_summit({card = card})
 	end,
     blindside_booster = true,
 	include_in_vanilla = true,
@@ -31,7 +28,7 @@ SMODS.Consumable{
             type = 'perma_p_dollars',
             message_colour = G.C.GOLD,
             from_card = card,
-            cards = G.hand.highlighted,
+            cards = UNIK.get_highlighted_jokers_and_cards(),
             value = card.ability.extra.money,
         })
         card:juice_up(0.3, 0.5)  

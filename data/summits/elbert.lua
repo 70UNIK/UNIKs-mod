@@ -5,10 +5,7 @@ SMODS.Consumable{
 	pos = {x = 0, y = 2},
 	key = 'unik_elbert',
     can_use = function(self, card)
-        if G.hand and (#G.hand.highlighted <= card.ability.extra.max_highlighted) and G.hand.highlighted[1] then
-            return true
-        end
-        return false
+        return UNIK.can_use_summit({card = card})
 	end,
     attributes = {'perma_bonus','mult','modify_card'},
     config = { extra = { mult = 3 ,max_highlighted = 2} },
@@ -27,7 +24,7 @@ SMODS.Consumable{
             message_key = 'a_mult',
             message_colour = G.C.MULT,
             from_card = card,
-            cards = G.hand.highlighted,
+            cards = UNIK.get_highlighted_jokers_and_cards(),
             value = card.ability.extra.mult,
         })
         card:juice_up(0.3, 0.5)  

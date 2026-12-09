@@ -5087,6 +5087,83 @@ return {
                 }
             },
 
+            j_unik_shovelware = {
+                name = "Shovelware",
+                text = {
+                    "If hand contains at",
+                    "least {C:attention}#2#{} scoring {V:1}#1#,",
+                    "create a {C:dark_edition}Negative{} {C:unik_perishable}Decaying",
+                    "{C:blue}Common{} or {C:green}Uncommon{} Joker",
+                    "with {C:money}$#3#{} sell value",
+                },
+                unlock = {
+                    "{C:red}Destroy{} {C:attention}#1#{}", --
+                    "{C:spades}Spade{} Cards",
+                    "in one run",
+                }
+            },
+            j_unik_go_back_to_the_club = {
+                name = "Go Back to the Club",
+                text = {
+                    "Scored {V:1}#1#{} give",
+                    "{C:money}$#2#{}, but {C:red}#3#{} Mult",
+                    "{s:0.5,C:inactive,E:2}So go back to the cluuuuuuuub."
+                },
+                unlock = {
+                    "{C:red}Destroy{} {C:attention}#1#{}", --
+                    "{C:clubs}Club{} Cards",
+                    "in one run",
+                }
+            },
+            j_unik_hexahedron = {
+                name = "Hexahedron",
+                text = {
+                    "For every {C:attention}#1#{} {V:1}#4#{} scored",
+                    "a random {C:attention}Joker{} permanently",
+                    "gains {X:mult,C:white}X#3#{} Mult",
+                    "{C:inactive}({C:attention}#2#{C:inactive}/{C:attention}#1# {V:1}#4#{C:inactive})"
+                },
+                unlock = {
+                    "{C:red}Destroy{} {C:attention}#1#{}", --
+                    "{C:diamonds}Diamond{} Cards",
+                    "in one run",
+                }
+            },
+            j_unik_no_mercy = {
+                name = "No Mercy",
+                text = {
+                    "Played and scoring {V:1}#3#{}",
+                    "have a {C:green}#1# in #2#{} chance",
+                    "to {C:red,E:2}destroy{} a random",
+                    "{C:attention}non-{V:1}#4#{} card {C:attention}held in hand"
+                },
+                unlock = {
+                    "{C:red}Destroy{} {C:attention}#1#{}", --
+                    "{C:hearts}Heart{} Cards",
+                    "in one run",
+                }
+            },
+
+            --Since the uncommon pool is getting pretty big, maybe these should be commons given their simpler/similar designs vs the "suit jokers with references"
+            j_unik_blue_screen_of_death = {
+                name = "Blue Screen of Death"
+            },
+            j_unik_red_screen_of_death = {
+                name = "Red Screen of Death"
+            },
+            j_unik_black_screen_of_death = {
+                name = "Black Screen of Death"
+            },
+            j_unik_yellow_screen_of_death = {
+                name = "Yellow Screen of Death"
+            },
+            j_unik_green_screen_of_death = {
+                name = "Green Screen of Death"
+            },
+            j_unik_pink_screen_of_death = {
+                name = "Pink Screen of Death"
+            },
+
             j_unik_goob = {
                 name = "Goob",
                 text = {
@@ -8468,6 +8545,18 @@ return {
             },
             card_suit_x_mult = {
                 "{X:mult,C:white}X#1#{} Mult"
+            },
+            card_extra_h_money_joker = {
+                text = {
+                    "Earn {C:money}$#1#{} at",
+                    "end of round"
+                }
+            },
+            card_extra_h_money_joker_minus = {
+                text = {
+                    "{C:red}Lose {C:money}-$#1#{} at",
+                    "end of round"
+                }
             },
             bunc_linked_group = {
                 name = 'Linked group',

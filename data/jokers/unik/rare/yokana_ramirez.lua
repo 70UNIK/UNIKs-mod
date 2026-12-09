@@ -65,7 +65,12 @@ SMODS.Joker {
 				colour = G.C.CHIPS,
 			}
 		end
-		if (context.post_trigger and card.ability.extra.scoring == true and context.other_card ~= card and not context.other_context.fixed_probability and not context.other_context.fix_probability and not context.other_context.mod_probability) then
+		if (context.post_trigger and card.ability.extra.scoring == true and context.other_card ~= card 
+		and not context.other_context.fixed_probability 
+		and not context.other_context.fix_probability 
+		and not context.other_context.mod_probability
+		and not context.other_context.unik_chelsea_trigger --too broken without that check in place
+	) then
 			
 			return {
 				x_chips = card.ability.extra.x_chips,

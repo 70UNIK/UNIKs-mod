@@ -5,10 +5,7 @@ SMODS.Consumable{
 	pos = {x = 2, y = 1},
 	key = 'unik_celeste',
     can_use = function(self, card)
-        if G.hand and (#G.hand.highlighted <= card.ability.extra.max_highlighted) and G.hand.highlighted[1] then
-            return true
-        end
-        return false
+        return UNIK.can_use_summit({card = card})
 	end,
     config = { extra = { e_chips = 0.04 ,max_highlighted = 1} },
     loc_vars = function(self, info_queue, card)
@@ -28,7 +25,7 @@ SMODS.Consumable{
             message_key = 'a_powchips',
             message_colour = SMODS.Gradients.unik_echips,
             from_card = card,
-            cards = G.hand.highlighted,
+            cards = UNIK.get_highlighted_jokers_and_cards(),
             value = card.ability.extra.e_chips,
         })
         card:juice_up(0.3, 0.5)  

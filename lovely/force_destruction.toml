@@ -9,7 +9,7 @@ target = '''=[SMODS _ "src/utils.lua"]'''
 pattern = '''-- TARGET: card destroyed'''
 position = 'after'
 payload = '''
-if card.will_be_destroyed_1  or card.will_be_gored then
+if card.will_be_destroyed_1  or card.will_be_gored or card.is_selected_by_mercy then
     destroyed = true
 end
 '''

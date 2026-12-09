@@ -120,6 +120,13 @@ end
 local dissolveHook = Card.start_dissolve
 function Card:start_dissolve(dissolve_colours, silent, dissolve_time_fac, no_juice)
     local enhancements = SMODS.get_enhancements(self)
+    if self.is_selected_by_mercy then
+        if self.selected_mercy_origin then
+            self.selected_mercy_origin:juice_up()
+            self:juice_up(0.8, 0.8)
+            play_sound('slice1', 0.96+math.random()*0.08)
+        end
+    end
     if G.play and self.seal and self.seal == 'unik_blindside_explosive' and self.area  then
         --self.already_blown_up = true --prevents recursively blowing up each other
         if self.area ~= G.play or not self.already_blown_up then

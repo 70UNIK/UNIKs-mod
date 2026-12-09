@@ -1,5 +1,5 @@
 
-    SMODS.PokerHand { -- Spectrum (Referenced from SixSuits)
+SMODS.PokerHand { -- Spectrum (Referenced from SixSuits)
     key = 'spectrum',
     visible = false,
     chips = 50,
@@ -21,7 +21,7 @@
 		end
         return parts.unik_spectrum
     end
-    }
+}
 -- else
 --     ---Override Bunco's implementation
 --     if next(SMODS.find_mod("Bunco")) then
