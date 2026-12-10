@@ -5146,23 +5146,90 @@ return {
 
             --Since the uncommon pool is getting pretty big, maybe these should be commons given their simpler/similar designs vs the "suit jokers with references"
             j_unik_blue_screen_of_death = {
-                name = "Blue Screen of Death"
+                name = "Blue Screen of Death",
+                text = {
+                    {
+                        "{C:mult}+#3#{} Mult if",
+                        "scoring hand contains",
+                        "at least {C:attention}#1#{} {V:1}#2#"
+                    },
+                    {
+                        "{C:red}Debuffs{} all played {V:1}#2#" ,
+                    },
+                }
             },
             j_unik_red_screen_of_death = {
-                name = "Red Screen of Death"
+                name = "Red Screen of Death",
+                text = {
+                    {
+                        "Scored cards give {C:mult}+#3#{} Mult",
+                        "if scoring hand contains",
+                        "at least {C:attention}#1#{} {V:1}#2#"
+                    },
+                    {
+                        "{C:red}Debuffs{} all played {V:1}#2#" ,
+                    },
+                }
             },
             j_unik_black_screen_of_death = {
-                name = "Black Screen of Death"
+                name = "Black Screen of Death",
+                text = {
+                    {
+                        "{C:chips}+#3#{} Chips if",
+                        "scoring hand contains",
+                        "at least {C:attention}#1#{} {V:1}#2#"
+                    },
+                    {
+                        "{C:red}Debuffs{} all played {V:1}#2#" ,
+                    },
+                }
             },
             j_unik_yellow_screen_of_death = {
-                name = "Yellow Screen of Death"
+                name = "Yellow Screen of Death",
+                text = {
+                    {
+                        "{C:money}+$#3#{} if scoring hand contains",
+                        "at least {C:attention}#1#{} {V:1}#2#"
+                    },
+                    {
+                        "{C:red}Debuffs{} all played {V:1}#2#" ,
+                    },
+                }
             },
             j_unik_green_screen_of_death = {
-                name = "Green Screen of Death"
+                name = "Green Screen of Death",
+                text = {
+                    {
+                        "{C:attention}Undebuffed{} played cards",
+                        "have a {C:green}#3# in #4#{} chance",
+                        "to {C:red}not{} retrigger",
+                        "if scoring hand contains",
+                        "at least {C:attention}#1#{} {V:1}#2#"
+                    },
+                    {
+                        "{C:red}Debuffs{} all played {V:1}#2#" ,
+                    },
+                }
             },
             j_unik_pink_screen_of_death = {
-                name = "Pink Screen of Death"
+                name = "Pink Screen of Death",
+                text = {
+                    {
+                        "Scored cards {C:attention}Permanently{}",
+                        "gain {C:mult}+#3#{} Mult",
+                        "if scoring hand contains",
+                        "at least {C:attention}#1#{} {V:1}#2#"
+                    },
+                    {
+                        "{C:red}Debuffs{} all played {V:1}#2#" ,
+                    },
+                }
             },
+            --white screen of death, scored cards +chips, --real, dell
+            --brown screen of death, 1 in 2 chance to not create a tarot card, --fictional
+            --purple screen of death, +chips and +mult, --real, vmware
+            --orange screen of death, 1 in 2 chance for scored cards to not give $2 --fictional
+            --nyancat screen of death (mintys 3s),  X2 mult if contains at least 3 3s. --real, MEMZ virus
 
             j_unik_goob = {
                 name = "Goob",

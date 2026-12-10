@@ -938,6 +938,11 @@ NFS.load(mod_path .. "data/jokers/unik/common/yes_nothing.lua")()
 NFS.load(mod_path .. "data/jokers/unik/common/welfare_payment.lua")()
 NFS.load(mod_path .. "data/jokers/unik/common/tape_seven.lua")()
 
+NFS.load(mod_path .. "data/jokers/unik/common/blue_screen_of_death.lua")()
+NFS.load(mod_path .. "data/jokers/unik/common/black_screen_of_death.lua")()
+NFS.load(mod_path .. "data/jokers/unik/common/red_screen_of_death.lua")()
+NFS.load(mod_path .. "data/jokers/unik/common/yellow_screen_of_death.lua")()
+
 NFS.load(mod_path .. "data/jokers/unik/common/up_n_go.lua")()
 NFS.load(mod_path .. "data/jokers/unik/common/geofruit.lua")()
 NFS.load(mod_path .. "data/jokers/unik/common/violent_joker.lua")()
@@ -947,6 +952,9 @@ if (not PB_UTIL or ( PB_UTIL and not PB_UTIL.config.suits_enabled)) and not next
 	NFS.load(mod_path .. "data/jokers/unik/poker_hands/zealous_joker.lua")()
 	NFS.load(mod_path .. "data/jokers/unik/poker_hands/lurid_joker.lua")()
 end
+
+NFS.load(mod_path .. "data/jokers/unik/common/green_screen_of_death.lua")()
+NFS.load(mod_path .. "data/jokers/unik/common/pink_screen_of_death.lua")()
 
 NFS.load(mod_path .. "data/jokers/unik/common/double_container.lua")() --Uncommon when morefluff installed
 
