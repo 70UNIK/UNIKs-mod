@@ -5095,6 +5095,7 @@ return {
                     "create a {C:dark_edition}Negative{} {C:unik_perishable}Decaying",
                     "{C:blue}Common{} or {C:green}Uncommon{} Joker",
                     "with {C:money}$#3#{} sell value",
+                    "and set to {C:attention}#4#{} Rounds"
                 },
                 unlock = {
                     "{C:red}Destroy{} {C:attention}#1#{}", --

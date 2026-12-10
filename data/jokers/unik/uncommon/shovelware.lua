@@ -6,8 +6,9 @@ SMODS.Joker {
     cost = 7,
 	config = {
 		extra = {
-			spades = 3,
-            sell_value = 0,
+			spades = 2,
+            sell_value = 2,
+            decay_rounds = 5,
 		},
 	},
 	perishable_compat = true,
@@ -20,11 +21,11 @@ SMODS.Joker {
 			info_queue[#info_queue + 1] = G.P_CENTERS.e_negative
 		end
         if not center.ability.unik_decaying then
-            info_queue[#info_queue + 1] = { set = "Other", key = "unik_decaying",vars = { 4, 4 } }
+            info_queue[#info_queue + 1] = { set = "Other", key = "unik_decaying",vars = { 5, 5 } }
         end
 		return {
 			vars = {
-				localize("Spades","suits_plural"),center.ability.extra.spades,0,
+				localize("Spades","suits_plural"),center.ability.extra.spades,center.ability.extra.sell_value,center.ability.extra.decay_rounds,
                 colours = {
                     G.C.SUITS["Spades"],
                 },
@@ -60,8 +61,9 @@ SMODS.Joker {
                         })
                         new_joker:set_edition({ negative = true }, true)
                         new_joker.ability.unik_decaying = true
+                        new_joker.ability.unik_decaying_tally = card.ability.extra.decay_rounds
                         new_joker:start_materialize()
-                        unik_set_sell_cost(new_joker,0)
+                        unik_set_sell_cost(new_joker,card.ability.extra.sell_value)
                         return true
                     end,
                 }))
@@ -91,8 +93,9 @@ SMODS.Joker {
                         })
                         new_joker:set_edition({ negative = true }, true)
                         new_joker.ability.unik_decaying = true
+                        new_joker.ability.unik_decaying_tally = card.ability.extra.decay_rounds
                         new_joker:start_materialize()
-                        unik_set_sell_cost(new_joker,0)
+                        unik_set_sell_cost(new_joker,card.ability.extra.sell_value)
                         return true
                     end,
                 }))
