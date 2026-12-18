@@ -66,9 +66,12 @@ SMODS.Joker {
 				
         end
         if (context.individual and context.cardarea == G.play and context.other_card:is_suit('Diamonds')) then
-            card.ability.extra.curr_diamonds = card.ability.extra.curr_diamonds + 1
-            if card.ability.extra.curr_diamonds >= card.ability.extra.diamonds then
-                card.ability.extra.curr_diamonds = 0
+            
+            
+            if card.ability.extra.curr_diamonds >= card.ability.extra.diamonds - 1 then
+                if not context.blueprint then
+                    card.ability.extra.curr_diamonds = 0
+                end
                 local joker = pseudorandom_element(G.jokers.cards, pseudoseed("unik_hexahedron_select"))
                 joker.ability["perma_x_mult"] = joker.ability["perma_x_mult"] or 0
 				joker.ability["perma_x_mult"] = joker.ability["perma_x_mult"] + card.ability.extra.x_mult
@@ -88,6 +91,10 @@ SMODS.Joker {
                         })
                     end
                 }
+            else
+                if not context.blueprint then
+                    card.ability.extra.curr_diamonds = card.ability.extra.curr_diamonds + 1
+                end
             end
         end
 	end,

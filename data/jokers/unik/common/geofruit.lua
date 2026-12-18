@@ -23,18 +23,28 @@ SMODS.Joker {
         if context.individual and context.cardarea == G.play then
             if not card.ability.extra.destroyed then
                 if card.ability.extra.cards > 0 then
-                    card.ability.extra.cards = card.ability.extra.cards - 1
+                    
+                    local disablemsg = false
+                    if context.blueprint then
+                        disablemsg = true
+                    end
                     return {
                         chips = card.ability.extra.chips,
                         func = function ()
-                            card_eval_status_text(card, "extra", nil, nil, nil, {
-                                message = card.ability.extra.cards .. "",
-                                colour = G.C.CHIPS,
-                                card=card,
-                            })
+                            if not disablemsg then
+                                card.ability.extra.cards = card.ability.extra.cards - 1
+                            end
+                            if not disablemsg then
+                                card_eval_status_text(card, "extra", nil, nil, nil, {
+                                    message = card.ability.extra.cards .. "",
+                                    colour = G.C.CHIPS,
+                                    card=card,
+                                })
+                            end
+                            
                         end
                     }
-                else
+                elseif not context.blueprint then
                     card.ability.extra.destroyed = true
                     selfDestruction(card,'k_eaten_ex',G.C.CHIPS)
                 end

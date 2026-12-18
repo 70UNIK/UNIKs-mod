@@ -54,7 +54,7 @@ SMODS.Joker {
         end
         if context.individual and context.cardarea == G.play then
             local suits = 0
-            for i,v in pairs(context.scoring_hand) do
+            for i,v in pairs(G.play.cards) do
                  if v:is_suit(card.ability.extra.suit,true) then
                     suits = suits + 1
                  end

@@ -199,6 +199,7 @@ NFS.load(mod_path .. "data/hooks/boosterHooks.lua")()
 NFS.load(mod_path .. "data/misc/plurals.lua")()
 NFS.load(mod_path .. "data/misc/activated_ability.lua")()
 NFS.load(mod_path .. "data/misc/calculate.lua")()
+NFS.load(mod_path .. "data/misc/stringgen.lua")()
 
 --Custom spectrum stuff
 function UNIK.can_load_spectrums()

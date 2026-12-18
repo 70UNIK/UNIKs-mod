@@ -28,7 +28,7 @@ SMODS.Joker {
                 end
                 card.ability.extra.triggers = card.ability.extra.triggers - 1
                 if card.ability.extra.triggers < 1 then
-                    selfDestruction(card,"k_extinct_ex",G.C.DARK_EDITION)
+                    selfDestruction(card,"k_unik_passport_denied",G.C.DARK_EDITION)
                 else
                     return{
                         message = card.ability.extra.triggers..'',

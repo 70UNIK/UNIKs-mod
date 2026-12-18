@@ -7,24 +7,24 @@ SMODS.Joker {
     cost = 5,
 	config = {
 		extra = {
-            numerator = 1,
-            denominator = 3,
+            triggers = 3,
             cards = 2,
             suit = 'unik_Noughts',
+            random_key = ""
 		},
 	},
     pixel_size = { w = 71, h = 89 },
-	attributes = { 'retrigger','suit','debuff','unik_noughts','chance'},
+	attributes = { 'retrigger','suit','debuff','unik_noughts'},
 	perishable_compat = true,
     eternal_compat = true,
     demicolon_compat = true,
 	blueprint_compat = true,
 	loc_vars = function(self, info_queue, card)
-        local new_numerator2, new_denominator2 = SMODS.get_probability_vars(card, card.ability.extra.numerator, card.ability.extra.denominator, 'unik_green_screen')
+       
 		return {
 			vars = {
 				card.ability.extra.cards,localize(card.ability.extra.suit,"suits_plural"),
-                new_numerator2, new_denominator2,
+                card.ability.extra.triggers,
                 colours = {
                     G.C.SUITS[card.ability.extra.suit],
                 },
@@ -55,25 +55,59 @@ SMODS.Joker {
                 end
             }))
         end
-        if context.cardarea == G.play and context.repetition and not context.repetition_only then
-            local suits = 0
-            for i,v in pairs(context.scoring_hand) do
+        if context.before and context.scoring_hand then
+           
+            card.ability.extra.tracking_code = UNIK.random_string(50)
+             local suits = 0
+            for i,v in pairs(G.play.cards) do
                  if v:is_suit(card.ability.extra.suit,true) then
                     suits = suits + 1
                  end
             end
             if suits >= card.ability.extra.cards then
-                if SMODS.pseudorandom_probability(card, 'unik_green_screen', card.ability.extra.numerator, card.ability.extra.denominator, 'unik_green_screen') then
+                for g = 1,card.ability.extra.triggers do
+                    local legit_cards = {}
+                    for i,v in pairs(context.scoring_hand) do
+                        if not v.debuff and not v[card.ability.extra.tracking_code] then
+                            legit_cards[#legit_cards+1] = v
+                        end
+                    end
+                    if #legit_cards > 0 then
+                        local tracked_card = pseudorandom_element(legit_cards,pseudoseed("greenscreen_unik_select"))
+                        tracked_card[card.ability.extra.tracking_code] = true
+                    end
+                end  
+            end
+                      
+        end
+
+        if context.cardarea == G.play and context.repetition and not context.repetition_only and context.other_card then
+            local suits = 0
+            for i,v in pairs(G.play.cards) do
+                 if v:is_suit(card.ability.extra.suit,true) then
+                    suits = suits + 1
+                 end
+            end
+            if suits >= card.ability.extra.cards then
+                if context.other_card[card.ability.extra.tracking_code] then
                     return {
                     message = localize('k_again_ex'),
                     repetitions = 1,
-                    colour = G.C.SUITS[card.ability.extra.suit],
                     card = card,
                 }
                 end
             end
         end
         if context.after then
+            if card.ability.extra.tracking_code then
+                for i,v in pairs(G.playing_cards) do
+                    if v[card.ability.extra.tracking_code] then
+                        print("triggered card detected!")
+                    end
+                    v[card.ability.extra.tracking_code] = nil
+                end
+            end
+            
              G.E_MANAGER:add_event(Event({
                 trigger = "after",
                 delay = 0.5,

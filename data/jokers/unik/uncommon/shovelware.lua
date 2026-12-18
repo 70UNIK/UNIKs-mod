@@ -6,7 +6,7 @@ SMODS.Joker {
     cost = 7,
 	config = {
 		extra = {
-			spades = 2,
+			spades = 3,
             sell_value = 2,
             decay_rounds = 5,
 		},

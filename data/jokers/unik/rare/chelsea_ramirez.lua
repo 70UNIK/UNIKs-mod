@@ -55,7 +55,7 @@ SMODS.Joker {
 				colour = G.C.CHIPS,
 			}
         end
-		 if context.unik_chelsea_trigger then
+		 if context.unik_chelsea_trigger and not context.blueprint then
 			 SMODS.scale_card(card, {
                     ref_table =card.ability.extra,
                     ref_value = "x_chips",

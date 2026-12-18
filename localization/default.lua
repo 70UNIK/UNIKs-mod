@@ -5151,7 +5151,7 @@ return {
                 text = {
                     {
                         "{C:mult}+#3#{} Mult if",
-                        "scoring hand contains",
+                        "played hand contains",
                         "at least {C:attention}#1#{} {V:1}#2#"
                     },
                     {
@@ -5164,7 +5164,7 @@ return {
                 text = {
                     {
                         "Scored cards give {C:mult}+#3#{} Mult",
-                        "if scoring hand contains",
+                        "if played hand contains",
                         "at least {C:attention}#1#{} {V:1}#2#"
                     },
                     {
@@ -5177,7 +5177,7 @@ return {
                 text = {
                     {
                         "{C:chips}+#3#{} Chips if",
-                        "scoring hand contains",
+                        "played hand contains",
                         "at least {C:attention}#1#{} {V:1}#2#"
                     },
                     {
@@ -5189,7 +5189,7 @@ return {
                 name = "Yellow Screen of Death",
                 text = {
                     {
-                        "{C:money}+$#3#{} if scoring hand contains",
+                        "{C:money}+$#3#{} if played hand contains",
                         "at least {C:attention}#1#{} {V:1}#2#"
                     },
                     {
@@ -5201,10 +5201,9 @@ return {
                 name = "Green Screen of Death",
                 text = {
                     {
+                        "Retrigger {C:attention}#3# random",
                         "{C:attention}Undebuffed{} played cards",
-                        "have a {C:green}#3# in #4#{} chance",
-                        "to {C:red}not{} retrigger",
-                        "if scoring hand contains",
+                        "if played hand contains",
                         "at least {C:attention}#1#{} {V:1}#2#"
                     },
                     {
@@ -5218,7 +5217,7 @@ return {
                     {
                         "Scored cards {C:attention}Permanently{}",
                         "gain {C:mult}+#3#{} Mult",
-                        "if scoring hand contains",
+                        "if played hand contains",
                         "at least {C:attention}#1#{} {V:1}#2#"
                     },
                     {
@@ -8713,6 +8712,23 @@ return {
                     "in their respective pools"
                 }
             },
+            unik_ultrabanishing = {
+                name = "Ultrabanishing",
+                text = {
+                    "Any {C:attention}current{} or {C:attention}future",
+                    "instance of an {C:red}Ultrabanished",
+                    "item is {C:red}replaced{} by",
+                    "another valid item",
+                }
+            },
+            unik_ultrabanished = {
+                name = "Ultrabanished",
+                text = {
+                    "Always {C:red}replaced{} by",
+                    "{C:attention}another{} valid item",
+                    "if somehow obtained"
+                }
+            },
             unik_noughts_info = {
                 name = "Noughts",
                 text = {
@@ -10469,6 +10485,7 @@ return {
             k_unik_blind_start_wall="The Wall",   
             k_unik_wall_jumped="Jumped over!",   
             k_unik_weapon_destroyed="Broke!",
+            k_unik_passport_denied="Denied!",
             k_unik_goading_fuck_you="FUCK YOU!",
             k_unik_goading_f_u_family_friendly="GET OUT!",
             k_unik_window_fixed="Fixed!",
